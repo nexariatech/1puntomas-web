@@ -258,9 +258,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-s
 .js .rv.in{opacity:1;transform:none}
 @media(max-width:960px){.hgrid,.sim,.prob,.sec,.stakes .wrap,.oc{grid-template-columns:minmax(0,1fr)}.scene{max-width:620px;width:100%;margin:0 auto}.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}.step .ill{margin:0;height:130px}}
 @media(max-width:640px){nav .r a:not(.cta){display:none}.step{grid-template-columns:minmax(0,1fr)}.hero .ctas .cta{flex:1 1 100%}.scene{height:440px}.tablet{width:88%}.phone{width:46%}}
-html.rm .qrbox rect.m{opacity:1}html.rm .laser{display:none}html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html.rm .hero h1 .w,html.rm .hero .sub,html.rm .hero .ctas,html.rm .hero .fine,html.rm .scene{opacity:1;transform:none}html.rm .marq .t{animation:none}html.rm .js .rv{opacity:1;transform:none}html.rm{scroll-behavior:auto}
+html.rm .marq .t{animation:none}html.rm .stakes .dots{transform:none!important}html.rm{scroll-behavior:auto}
 .rmbar{display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:var(--lima);color:var(--tinta);font-size:15px;font-weight:600;padding:10px 16px;text-align:center}
-html.rm .rmbar{display:flex}
+
 .rmbar button{font:800 15px Archivo,sans-serif;background:var(--tinta);color:#fff;border:0;border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
 </style>
 </head>
@@ -470,8 +470,9 @@ html.rm .rmbar{display:flex}
 {
   const $=id=>document.getElementById(id);
   let force=false;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!force;
-  if(reduce)document.documentElement.classList.add('rm');
+  /* Con "reducir movimiento" activado se quitan solo los movimientos grandes (marquesina y parallax); el resto se mantiene. */
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches&&!force;const reduce=false;
+  if(calm)document.documentElement.classList.add('rm');
   const fmt=n=>n.toLocaleString('es-AR');
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   document.documentElement.classList.add('js');
@@ -483,7 +484,7 @@ html.rm .rmbar{display:flex}
 
   /* header + parallax */
   const hdr=$('hdr'),stakes=$('stakes'),pd=$('pdots');
-  const onScroll=()=>{hdr.classList.toggle('sc',scrollY>8);if(!reduce){const r=stakes.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)pd.style.setProperty('--py',(r.top*-.15).toFixed(1)+'px')}};
+  const onScroll=()=>{hdr.classList.toggle('sc',scrollY>8);if(!calm){const r=stakes.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)pd.style.setProperty('--py',(r.top*-.15).toFixed(1)+'px')}};
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   /* hero loop */
