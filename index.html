@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1puntomás · Puntos para tu comercio con el DNI del cliente</title>
+<meta name="description" content="Puntos para tu comercio con el DNI del cliente. Lo cargás en la caja en diez segundos. Él no escanea nada, no descarga nada, y tiene un motivo para volver.">
+<meta name="theme-color" content="#FBF8F5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="1puntomás · Puntos para tu comercio con el DNI del cliente">
+<meta property="og:description" content="Puntos para tu comercio con el DNI del cliente. Lo cargás en la caja en diez segundos. Él no escanea nada, no descarga nada, y tiene un motivo para volver.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: venta B2B con producción alta; dueño = héroe (StoryBrand)
+   IDEA el mostrador vivo: caja y celular del cliente funcionando de verdad en la página
+   PICTURE escena hero animada en bucle (tablet de caja + celular con aviso), simulador de caja jugable
+   COLOUR fondo #FBF8F5, tinta, naranja en CTA/acento y una banda tibia, lima solo el punto
+   TYPE Archivo 900 grande, números anchos 125% + Figtree
+   LAYOUT hero 2 col (titular | escena), marquesina, simulador 2 col, comparación, plan, seguridad, banda tinta, FAQ, cierre */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF8F5,#14100D);--card:light-dark(#FFFFFF,#1E1814);--warm:light-dark(#FFEDE4,#2A1C15);--ink:light-dark(#1A1410,#F4ECE6);--muted:light-dark(#6B625B,#A39890);
+--line:light-dark(#E9E1DA,#342B25);--accent:light-dark(#C2380F,#FF7A4F);--ctaInk:light-dark(#FFFFFF,#14100D);
+--naranja:#FF5B2E;--lima:#C8F051;--tinta:#1A1410;--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--lima);color:var(--tinta)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.02;margin:0;font-weight:900}
+h2{font-size:clamp(34px,5vw,60px);max-width:17ch}
+h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+p{margin:0 0 12px;max-width:60ch}
+a{color:inherit}
+.band{padding-block:clamp(64px,9vw,136px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.muted{color:var(--muted)}
+.kick{font:800 15px Archivo,sans-serif;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.kick::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--tinta)}
+.num{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:14px;font:800 17px Archivo,sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px #c2380f88}
+.cta.p{background:var(--accent);color:var(--ctaInk)}
+.cta.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.cta.g:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.cta:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* nav */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-bottom-color:var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1200px;margin:0 auto;padding:14px max(5vw,16px,env(safe-area-inset-right,0px)) 14px max(5vw,16px,env(safe-area-inset-left,0px));box-sizing:content-box}
+.logo{display:flex;align-items:center;gap:9px;font:800 22px Archivo,sans-serif;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav .r{display:flex;gap:26px;align-items:center;font-weight:600;font-size:15px}
+nav .r a:not(.cta){text-decoration:none}
+nav .cta{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7.2vw,104px);letter-spacing:-.045em;line-height:.95}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:up .9s var(--ease) forwards}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero h1 em::after{content:"";position:absolute;right:-.16em;top:.08em;width:.2em;height:.2em;border-radius:50%;background:var(--lima);box-shadow:0 0 0 .035em var(--tinta);transform:scale(0);animation:pop .6s var(--spring) 1.2s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes pop{to{transform:scale(1)}}
+.hero .sub{font-size:clamp(19px,1.7vw,21px);line-height:1.45;max-width:32ch;margin:24px 0 28px;opacity:0;animation:up .9s var(--ease) .6s forwards}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:up .9s var(--ease) .8s forwards}
+.hero .fine{font-size:14px;margin-top:18px;opacity:0;animation:up .9s var(--ease) 1s forwards}
+/* escena */
+.scene{position:relative;height:clamp(420px,46vw,560px);opacity:0;animation:up 1.1s var(--ease) .4s forwards}
+.blob{position:absolute;inset:6% 0 0 8%;border-radius:40px;background:var(--naranja);transform:rotate(-3deg)}
+.blob::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(#1A141022 16%,transparent 17%);background-size:22px 22px}
+.tablet{position:absolute;left:0;top:14%;width:72%;background:var(--card);border-radius:22px;border:8px solid #1A1410;box-shadow:0 30px 60px -30px #1a141088;overflow:hidden;color:var(--ink)}
+.tablet .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.tablet .bar b{display:flex;gap:7px;align-items:center}
+.tablet .bd{padding:16px}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
+.fld{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;font:800 clamp(16px,1.8vw,22px) Archivo,sans-serif;font-variant-numeric:tabular-nums;margin-bottom:12px;min-height:46px;white-space:nowrap;transition:border-color .2s}
+.fld.on{border-color:var(--accent)}
+.fld .car{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sbtn{display:block;width:100%;text-align:center;border-radius:10px;padding:11px;background:var(--accent);color:var(--ctaInk);font-weight:700;transition:transform .15s}
+.sbtn.press{transform:scale(.96)}
+.okline{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:30px;font-size:14px;font-weight:600}
+.phone{position:absolute;right:2%;bottom:0;width:min(220px,40%);aspect-ratio:9/18.5;background:#fff;color:var(--tinta);border-radius:30px;border:8px solid #1A1410;box-shadow:0 30px 60px -24px #1a1410aa;overflow:hidden;transform:rotate(4deg)}
+.phone .sb{display:flex;justify-content:space-between;font-size:10px;font-weight:700;padding:7px 14px 2px}
+.phone .pc{padding:6px 12px}
+.bal{background:var(--naranja);border-radius:16px;padding:12px;margin:6px 0 8px;color:var(--tinta)}
+.bal .n{font-size:clamp(30px,3.4vw,40px);line-height:1}
+.prog{height:7px;border-radius:9px;background:#1A141026;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--tinta);border-radius:9px;transition:width .8s var(--ease)}
+.mv{display:flex;justify-content:space-between;font-size:11.5px;padding:6px 0;border-bottom:1px solid #EFE6DE}
+.toast{position:absolute;left:8px;right:8px;top:8px;background:#1A1410;color:#F4ECE6;border-radius:14px;padding:9px 11px;font-size:11.5px;line-height:1.35;transform:translateY(-130%);transition:transform .6s var(--spring);z-index:2}
+.toast.show{transform:none}
+.toast b{color:var(--lima)}
+.chip{display:inline-flex;align-items:center;background:var(--lima);color:var(--tinta);font:800 14px Archivo,sans-serif;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.chip.hid{transform:scale(0)}
+.chip.show{animation:bump .6s var(--spring) both}
+@keyframes bump{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+/* marquesina */
+.marq{background:var(--tinta);color:#F4ECE6;overflow:hidden;padding-block:18px;border-block:1px solid #000}
+.marq .t{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite;font:800 clamp(20px,2.4vw,28px) Archivo,sans-serif;letter-spacing:-.02em}
+.marq span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+.marq span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--lima)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* simulador */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.panel label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.panel input{width:100%;font:800 22px Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;transition:border-color .2s,box-shadow .2s}
+.panel input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--naranja) 18%,transparent);outline:none}
+.panel input.flash{animation:flash .5s var(--ease)}
+@keyframes flash{0%{background:color-mix(in srgb,var(--lima) 55%,var(--bg))}100%{background:var(--bg)}}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 18px}
+.presets button{font:700 14px Figtree,sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;transition:transform .2s var(--spring),border-color .2s,background .2s}
+.presets button:hover{border-color:var(--ink)}
+.presets button:active{transform:scale(.92)}
+.presets button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sumbtn{position:relative;overflow:hidden;width:100%}
+.sumbtn:active{transform:scale(.97)}
+.ripple{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rip .7s var(--ease) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.rule{font-size:14px;color:var(--muted);margin-top:10px}
+.paper{margin-top:18px;background:light-dark(#FFFDF8,#241D18);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font:500 13px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:94px;max-height:180px;overflow:hidden;position:relative}
+.paper .ph{display:flex;justify-content:space-between;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:6px}
+.paper ul{list-style:none;padding:0;margin:0}
+.paper li{display:flex;justify-content:space-between;gap:10px;animation:print .45s var(--ease) both;transform-origin:top}
+.paper li b{font-variant-numeric:tabular-nums}
+.paper li.rd{color:var(--accent)}
+.paper .empty{color:var(--muted)}
+@keyframes print{from{opacity:0;transform:translateY(-10px) scaleY(.6)}to{opacity:1;transform:none}}
+.flip{perspective:1600px;display:grid}
+.flip .inner{display:grid;transition:transform .8s var(--ease);transform-style:preserve-3d}
+.flip.back .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.bk{transform:rotateY(180deg)}
+.card{background:var(--tinta);color:#F4ECE6;border-radius:24px;padding:clamp(20px,3vw,30px);position:relative;overflow:hidden;transition:box-shadow .4s}
+.card.hit{animation:hit .5s var(--spring)}
+@keyframes hit{30%{transform:translateY(-6px) rotate(-.6deg)}}
+.card.ready{box-shadow:0 0 0 3px var(--lima),0 0 40px -6px #C8F05199}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;transition:margin .5s var(--spring)}
+.card.ready .top{margin-top:48px}
+.card .goal{font-size:15px;color:#CFC5BD}
+.ringwrap{position:relative;width:min(230px,70%);aspect-ratio:1;margin:18px auto 6px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .trk{fill:none;stroke:#3A302A;stroke-width:12}
+.ringwrap .val{fill:none;stroke:var(--lima);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease)}
+.ringwrap .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ringwrap .big{font-size:clamp(48px,6vw,68px);line-height:1;color:var(--naranja);display:inline-block}
+.ringwrap .big.pulse{animation:pulse .6s var(--spring)}
+@keyframes pulse{40%{transform:scale(1.18)}}
+.ringwrap small{font-size:13px;color:#A39890}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px auto 12px;max-width:300px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #4A3F37;display:block;position:relative}
+.stamps i.on{background:var(--lima);border:2px solid var(--lima)}
+.stamps i.new{animation:stamp .55s var(--spring) both}
+.stamps i.new::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--lima);animation:burst .6s var(--ease) forwards}
+@keyframes stamp{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes burst{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+.unlock{position:absolute;left:16px;right:16px;top:16px;background:var(--lima);color:var(--tinta);border-radius:14px;padding:10px 14px;font:800 16px Archivo,sans-serif;text-align:center;transform:translateY(-140%);transition:transform .6s var(--spring);z-index:2}
+.card.ready .unlock{transform:none}
+.redeem{margin-top:14px;text-align:center}
+.redeem .cta{background:var(--lima);color:var(--tinta);width:100%}
+.redeem .cta[disabled]{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.card.ready .redeem .cta{animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-3px)}90%{transform:translateY(1px)}}
+.log{list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:#CFC5BD}
+.log li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff14;animation:up .5s var(--ease) both}
+.log b{color:var(--lima);font-variant-numeric:tabular-nums}
+.log li.rd b{color:#FF7A4F}
+.bk{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.qrbox{position:relative;width:min(220px,70%);aspect-ratio:1;background:#fff;border-radius:18px;padding:12px;overflow:hidden}
+.qrbox>svg{width:100%;height:100%}
+.qrbox rect.m{opacity:0;animation:mod .3s var(--ease) forwards}
+@keyframes mod{to{opacity:1}}
+.laser{position:absolute;left:6px;right:6px;height:3px;background:var(--naranja);box-shadow:0 0 12px 3px #FF5B2E99;top:10%;animation:laser 1.8s ease-in-out infinite alternate;opacity:0}
+.flip.back .laser{opacity:1}
+.scanning .laser{animation-duration:.35s}
+@keyframes laser{to{top:88%}}
+.okover{position:absolute;inset:0;background:var(--lima);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--tinta);clip-path:circle(0% at 50% 50%);transition:clip-path .6s var(--ease);font:900 22px Archivo,sans-serif}
+.okover.show{clip-path:circle(75% at 50% 50%)}
+.okover svg{width:72px;height:72px}
+.okover path{stroke-dasharray:60;stroke-dashoffset:60}
+.okover.show path{transition:stroke-dashoffset .5s var(--ease) .35s;stroke-dashoffset:0}
+.timer{height:6px;border-radius:99px;background:#3A302A;overflow:hidden;width:200px;max-width:80%}
+.timer i{display:block;height:100%;background:var(--lima);transition:width .25s linear}
+.timer.low i{background:#F2B356}
+.fly{position:fixed;z-index:50;pointer-events:none;background:var(--lima);color:var(--tinta);font:900 18px Archivo,sans-serif;padding:6px 12px;border-radius:99px;box-shadow:0 10px 24px -8px #1a141088}
+.conf{position:fixed;border-radius:50%;pointer-events:none;z-index:60}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.5);opacity:0}}
+/* comparación */
+.cmp{overflow-x:auto;margin-top:40px}
+.cmp table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;font-size:16px}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font:800 17px Archivo,sans-serif}
+.cmp td:first-child{font-weight:700;width:24%}
+.cmp .us{background:var(--warm)}
+.cmp thead .us{border-radius:16px 16px 0 0;color:var(--accent)}
+.cmp tbody tr:last-child .us{border-radius:0 0 16px 16px}
+/* problema */
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,96px)}
+.levels div{padding:24px 0;border-top:1px solid var(--line)}
+.levels div:last-child{border-bottom:1px solid var(--line)}
+.levels small{display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.levels p{font-size:19px;margin:0}
+/* plan */
+.warmband{background:var(--warm)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.step{background:var(--card);border-radius:24px;padding:24px;border:1px solid var(--line)}
+.step .ill{height:150px;border-radius:16px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.step .n{font:900 15px Archivo,sans-serif;color:var(--accent);margin-bottom:6px}
+.step p{color:var(--muted);margin:8px 0 0;font-size:16px}
+.ring{animation:spin 8s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blinkdot{animation:bl 1.6s ease-in-out infinite}
+@keyframes bl{50%{opacity:.25}}
+/* seguridad */
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -36px #1a141066;max-width:460px;justify-self:center;width:100%}
+.mail .hd{background:var(--naranja);color:var(--tinta);padding:14px 18px;display:flex;gap:10px;align-items:center;font:800 17px Archivo,sans-serif}
+.mail .bd{padding:20px;font-size:15px}
+.mail .warn{display:block;width:100%;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:12px;font:700 15px Figtree,sans-serif;margin-top:14px;background:transparent;color:var(--ink);cursor:pointer;min-height:48px}
+.mail .alert{display:none;margin-top:12px;background:var(--warm);border-radius:12px;padding:12px;font-size:14px}
+.mail .alert.show{display:block;animation:up .5s var(--ease) both}
+/* stakes */
+.stakes{background:var(--tinta);color:#F4ECE6;position:relative;overflow:hidden}
+.stakes .dots{position:absolute;inset:-20%;background-image:radial-gradient(#C8F05126 14%,transparent 15%);background-size:36px 36px;transform:translateY(var(--py,0px))}
+.stakes .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.stakes h2{color:#F4ECE6}
+.vs{display:grid;gap:16px}
+.vs div{border-radius:18px;padding:24px}
+.vs .a{border:1px solid #3A302A;color:#CFC5BD;background:#1A1410}
+.vs .b{background:#F4ECE6;color:var(--tinta)}
+.vs small{display:block;font:800 14px Archivo,sans-serif;margin-bottom:8px}
+.vs .b small{color:#C2380F}
+.vs p{margin:0;font-size:18px}
+/* faq */
+.oc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:800 20px/1.25 Archivo,sans-serif;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:26px;line-height:1;transition:transform .3s var(--ease);flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted)}
+/* cierre */
+.final h2{font-size:clamp(44px,8vw,116px);max-width:11ch;letter-spacing:-.045em;line-height:.95}
+.final .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px;margin-top:clamp(56px,8vw,112px)}
+.note{font-size:13px;color:var(--muted);text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:960px){.hgrid,.sim,.prob,.sec,.stakes .wrap,.oc{grid-template-columns:minmax(0,1fr)}.scene{max-width:620px;width:100%;margin:0 auto}.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}.step .ill{margin:0;height:130px}}
+@media(max-width:640px){nav .r a:not(.cta){display:none}.step{grid-template-columns:minmax(0,1fr)}.hero .ctas .cta{flex:1 1 100%}.scene{height:440px}.tablet{width:88%}.phone{width:46%}}
+html.rm .qrbox rect.m{opacity:1}html.rm .laser{display:none}html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html.rm .hero h1 .w,html.rm .hero .sub,html.rm .hero .ctas,html.rm .hero .fine,html.rm .scene{opacity:1;transform:none}html.rm .marq .t{animation:none}html.rm .js .rv{opacity:1;transform:none}html.rm{scroll-behavior:auto}
+.rmbar{display:none;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:var(--lima);color:var(--tinta);font-size:15px;font-weight:600;padding:10px 16px;text-align:center}
+html.rm .rmbar{display:flex}
+.rmbar button{font:800 15px Archivo,sans-serif;background:var(--tinta);color:#fff;border:0;border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="iso" viewBox="0 0 120 120"><rect width="100" height="100" rx="26" fill="#FF5B2E"/><path d="M33 38 L52 22 H66 V80 H50 V43 L39 51 Z" fill="#1A1410"/><circle cx="94" cy="94" r="23" fill="#C8F051" stroke="#1A1410" stroke-width="6"/></symbol>
+</defs></svg>
+
+
+<header class="top" id="hdr">
+  <nav>
+    <a class="logo" href="#top" id="top"><svg viewBox="0 0 120 120"><use href="#iso"/></svg>puntomás</a>
+    <div class="r"><a href="#probala">Probala</a><a href="#como">Cómo funciona</a><a href="#dudas">Dudas</a><a class="cta p" href="#demo">Pedí una demo</a></div>
+  </nav>
+</header>
+
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1><span class="w" style="animation-delay:.05s">Que</span> <span class="w" style="animation-delay:.12s">el</span> <span class="w" style="animation-delay:.19s">cliente</span> <span class="w" style="animation-delay:.26s">de</span> <span class="w" style="animation-delay:.33s">hoy</span> <span class="w" style="animation-delay:.4s"><em>vuelva</em></span> <span class="w" style="animation-delay:.47s">mañana.</span></h1>
+      <p class="sub">Puntos para tu comercio con el DNI del cliente. Lo cargás en la caja en diez segundos. Él no escanea nada, no descarga nada, y tiene un motivo para volver.</p>
+      <div class="ctas"><a class="cta p" href="#demo">Pedí una demo</a><a class="cta g" href="#probala">Probá la caja</a></div>
+      <p class="fine muted">Funciona en el celular, tablet o PC que ya tenés.</p>
+    </div>
+    <div class="scene" aria-label="Animación: el cajero carga DNI e importe, el cliente recibe 120 puntos y un aviso en su celular">
+      <div class="blob"></div>
+      <div class="tablet">
+        <div class="bar"><b><svg width="20" height="20" viewBox="0 0 120 120"><use href="#iso"/></svg>Caja 1 · Panadería La Espiga</b><span class="muted">18:42</span></div>
+        <div class="bd">
+          <div class="lbl">DNI del cliente</div><div class="fld" id="hDni"></div>
+          <div class="lbl">Importe</div><div class="fld" id="hImp"></div>
+          <div class="sbtn" id="hBtn">Sumar puntos</div>
+          <div class="okline"><span class="chip hid" id="hChip">+120 puntos</span><span id="hMsg" class="muted"></span></div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="toast" id="hToast">Sumaste <b>120 puntos</b> en Panadería La Espiga. ¿No fuiste vos? Tocá acá.</div>
+        <div class="sb"><span>18:42</span><span>●●● 4G</span></div>
+        <div class="pc">
+          <div style="display:flex;justify-content:space-between;align-items:center"><svg width="24" height="24" viewBox="0 0 120 120"><use href="#iso"/></svg><span style="font-size:10px;color:#6B625B">Hola, María</span></div>
+          <div class="bal"><div style="font-size:10.5px;font-weight:700">Tus puntos</div><div class="n num" id="hBal">1.130</div><div class="prog"><i id="hProg" style="width:75%"></i></div><div style="font-size:10px;margin-top:5px" id="hGoal">Te faltan 370 para tu docena de facturas</div></div>
+          <div class="mv"><span>Compra 28/11</span><b style="color:#1E7F45">+85</b></div>
+          <div class="mv"><span>Canje café 20/11</span><b>−300</b></div>
+          <div class="mv"><span>Compra 14/11</span><b style="color:#1E7F45">+140</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-label="Rubros: almacenes, panaderías, cafés, verdulerías, carnicerías, kioscos, heladerías, peluquerías, dietéticas, ferreterías">
+  <div class="t" aria-hidden="true">
+    <span>Almacenes</span><span>Panaderías</span><span>Cafés</span><span>Verdulerías</span><span>Carnicerías</span><span>Kioscos</span><span>Heladerías</span><span>Peluquerías</span><span>Dietéticas</span><span>Ferreterías</span>
+    <span>Almacenes</span><span>Panaderías</span><span>Cafés</span><span>Verdulerías</span><span>Carnicerías</span><span>Kioscos</span><span>Heladerías</span><span>Peluquerías</span><span>Dietéticas</span><span>Ferreterías</span>
+  </div>
+</div>
+
+<section class="band" id="probala">
+  <div class="wrap">
+    <div class="kick rv">Probala acá mismo</div>
+    <h2 class="rv">Sos el cajero. Sumale puntos a María.</h2>
+    <p class="muted rv" style="font-size:19px;margin-top:14px">Este simulador funciona igual que la caja real. Regla de ejemplo: 1 punto cada $ 100. Sumá hasta 500 y canjeá el premio.</p>
+    <div class="sim">
+      <form class="panel rv" id="simForm" autocomplete="off">
+        <label for="sDni">DNI del cliente</label>
+        <input id="sDni" inputmode="numeric" value="30.456.789" aria-describedby="dniHelp">
+        <label for="sImp">Importe de la compra</label>
+        <input id="sImp" inputmode="numeric" value="$ 8.500">
+        <div class="presets" aria-label="Importes rápidos"><button type="button" data-v="3200">$ 3.200</button><button type="button" data-v="8500" class="sel">$ 8.500</button><button type="button" data-v="15000">$ 15.000</button></div>
+        <button class="cta p sumbtn" type="submit" id="sBtn">Sumar puntos</button>
+        <p class="rule" id="dniHelp">Ya está cargada María Gómez. En la caja real, si el DNI es nuevo, la das de alta ahí mismo.</p>
+        <div class="paper" aria-label="Ticket de la caja"><div class="ph"><span>La Espiga · Caja 1</span><span id="pTime">18:42</span></div><ul id="pLines"><li class="empty">Esperando la primera compra…</li></ul></div>
+        <button class="cta g" type="button" id="sReset" style="width:100%;margin-top:12px;min-height:46px">Empezar de nuevo</button>
+      </form>
+      <div class="flip rv" style="--d:.1s" id="flip">
+        <div class="inner">
+          <div class="face card" id="simCard" aria-live="polite">
+            <div class="unlock">Premio desbloqueado</div>
+            <div class="top"><div><div style="font-weight:700">María Gómez</div><div class="goal">Premio: docena de facturas</div></div><span class="chip hid" id="sChip">+0</span></div>
+            <div class="ringwrap"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="trk" cx="80" cy="80" r="70"/><circle class="val" id="sRing" cx="80" cy="80" r="70" stroke-dasharray="439.8" stroke-dashoffset="439.8"/></svg><div class="mid"><span class="num big" id="sBal">250</span><small>de 500 puntos</small></div></div>
+            <div class="stamps" id="sStamps"></div>
+            <div class="goal" id="sGoal" style="text-align:center"></div>
+            <div class="redeem"><button class="cta" type="button" id="sRedeem" disabled>Canjear docena de facturas</button></div>
+            <ul class="log" id="sLog"></ul>
+          </div>
+          <div class="face card bk" id="simBack">
+            <div style="font:800 22px Archivo,sans-serif">Docena de facturas</div>
+            <div class="goal">Mostrale este código al cajero</div>
+            <div class="qrbox" id="qrBox"><svg id="qrSvg" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="Código QR de canje de ejemplo"></svg><div class="laser"></div><div class="okover" id="okOver"><svg viewBox="0 0 52 52"><path d="M14 27 l8 8 l16 -18" fill="none" stroke="#1A1410" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Canje aprobado</div></div>
+            <div class="goal">Vence en <b id="sT" class="num" style="font-size:18px;color:#F4ECE6">2:00</b></div>
+            <div class="timer" id="sTimer"><i id="sTb" style="width:100%"></i></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px"><button class="cta" type="button" id="sScan" style="min-height:48px;background:var(--lima);color:var(--tinta)">Escanear en caja</button><button class="cta" type="button" id="sCancel" style="min-height:48px;background:transparent;color:#F4ECE6;box-shadow:inset 0 0 0 2px #4A3F37">Volver</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band warmband">
+  <div class="wrap">
+    <div class="kick rv">Por qué con DNI</div>
+    <h2 class="rv">Suma aunque el cliente no tenga el celular a mano.</h2>
+    <div class="cmp rv" style="--d:.1s">
+      <table>
+        <thead><tr><th></th><th>Tarjeta de sellos</th><th>Apps donde el cliente escanea</th><th class="us">1puntomás</th></tr></thead>
+        <tbody>
+          <tr><td>Para sumar, el cliente necesita</td><td>Traer la tarjeta</td><td>Celular con batería, datos y la app o la web abierta</td><td class="us">Decir su DNI</td></tr>
+          <tr><td>Si se la olvida</td><td>Pierde el sello</td><td>Pierde los puntos de esa compra</td><td class="us">Suma igual</td></tr>
+          <tr><td>Tiempo en la caja</td><td>Sellar y devolver</td><td>Esperar que abra la cámara y escanee</td><td class="us">Cargar DNI e importe</td></tr>
+          <tr><td>Si alguien hace trampa</td><td>Sellos copiados, nadie se entera</td><td>Depende de la app</td><td class="us">El titular recibe un aviso de cada suma</td></tr>
+          <tr><td>Canje</td><td>A ojo</td><td>Depende de la app</td><td class="us">QR que vence en 2 minutos y valida tu caja</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap prob">
+    <h2 class="rv">Tu cliente te quiere. Pero el súper le da puntos.</h2>
+    <div class="levels">
+      <div class="rv"><small>Lo que pasa</small><p>Las cadenas tienen programas de puntos. Vos tenés la libreta, o nada, y el cliente no tiene un motivo concreto para elegirte otra vez.</p></div>
+      <div class="rv" style="--d:.08s"><small>Lo que se siente</small><p>Competir solo por precio cansa, y no sabés si la señora de los martes sigue viniendo o ya se fue a otro lado.</p></div>
+      <div class="rv" style="--d:.16s"><small>Lo que no está bien</small><p>El comercio del barrio debería tener las mismas herramientas que una cadena, sin pagar lo que paga una cadena.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band warmband" id="como">
+  <div class="wrap">
+    <div class="kick rv">Cómo funciona</div>
+    <h2 class="rv">Arrancás en tres pasos.</h2>
+    <div class="steps">
+      <div class="step rv">
+        <div class="ill" style="background:var(--tinta)"><svg viewBox="0 0 200 140" width="100%" height="100%"><circle class="ring" cx="100" cy="70" r="44" fill="none" stroke="#C8F051" stroke-width="4" stroke-dasharray="6 10"/><use href="#iso" x="70" y="40" width="60" height="60"/></svg></div>
+        <div><div class="n">Paso 1</div><h3>Pedís la demo</h3><p>Te mostramos el sistema andando y cargamos tus premios: cuántos puntos da cada peso y qué se canjea.</p></div>
+      </div>
+      <div class="step rv" style="--d:.1s">
+        <div class="ill" style="background:var(--naranja)"><svg viewBox="0 0 200 140" width="100%" height="100%"><rect x="40" y="26" width="120" height="88" rx="12" fill="#1A1410"/><rect x="52" y="40" width="96" height="22" rx="6" fill="#fff"/><text x="62" y="56" font-family="Archivo" font-weight="800" font-size="13" fill="#1A1410">30.456.789</text><rect class="blinkdot" x="131" y="45" width="2" height="12" fill="#C2380F"/><rect x="52" y="72" width="96" height="28" rx="8" fill="#C8F051"/><text x="100" y="91" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#1A1410">+120</text></svg></div>
+        <div><div class="n">Paso 2</div><h3>Cargás el DNI en la caja</h3><p>Desde el celular, tablet o PC que ya usás. Si el cliente es nuevo, lo das de alta ahí mismo.</p></div>
+      </div>
+      <div class="step rv" style="--d:.2s">
+        <div class="ill" style="background:var(--lima)"><svg viewBox="0 0 200 140" width="100%" height="100%"><rect x="66" y="12" width="68" height="116" rx="14" fill="#1A1410"/><rect x="76" y="28" width="48" height="48" rx="5" fill="#fff"/><g fill="#1A1410"><rect x="80" y="32" width="12" height="12"/><rect x="108" y="32" width="12" height="12"/><rect x="80" y="60" width="12" height="12"/><rect x="98" y="50" width="5" height="5"/><rect x="106" y="58" width="5" height="5"/><rect x="113" y="64" width="6" height="6"/></g><rect x="76" y="90" width="48" height="6" rx="3" fill="#3A302A"/><rect x="76" y="90" width="30" height="6" rx="3" fill="#C8F051"><animate attributeName="width" values="48;0" dur="6s" repeatCount="indefinite"/></rect></svg></div>
+        <div><div class="n">Paso 3</div><h3>Tus clientes vuelven a canjear</h3><p>Ven sus puntos en el celular y canjean con un QR que dura dos minutos y valida tu caja.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap sec">
+    <div>
+      <div class="kick rv">Control</div>
+      <h2 class="rv">Si alguien usa un DNI ajeno, el titular se entera.</h2>
+      <p class="muted rv" style="font-size:19px;margin-top:14px">Cada suma le llega por email al dueño del DNI (si cargó su email), con monto, comercio y hora. Si no fue él, lo marca con un toque. Probalo en el email de la derecha.</p>
+    </div>
+    <div class="mail rv" style="--d:.1s">
+      <div class="hd"><svg width="26" height="26" viewBox="0 0 120 120"><use href="#iso"/></svg>Sumaste 120 puntos</div>
+      <div class="bd">
+        <p style="margin:0 0 8px">Compra de <b>$ 12.000</b> en Panadería La Espiga, hoy a las 18:42.</p>
+        <p style="margin:0">Tu saldo: <b class="num" style="font-size:22px">1.250</b> puntos.</p>
+        <button class="warn" type="button" id="noRec">No reconozco esta compra</button>
+        <div class="alert" id="noRecMsg">Listo. Marcamos esta compra para revisar. Gracias por avisar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band stakes" id="stakes">
+  <div class="dots" id="pdots"></div>
+  <div class="wrap">
+    <h2 class="rv">Cada cliente que no vuelve es una venta que se lleva otro.</h2>
+    <div class="vs">
+      <div class="a rv"><small>Sin un motivo para volver</small><p>Compra hoy, mañana pasa por la cadena porque le suma puntos, y vos no te enterás.</p></div>
+      <div class="b rv" style="--d:.1s"><small>Con 1puntomás</small><p>Cada compra lo acerca a un premio en tu mostrador, le llega un aviso con su saldo y tiene una razón para elegirte a vos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dudas">
+  <div class="wrap oc">
+    <div><h2 class="rv">Lo que nos preguntan antes de arrancar.</h2></div>
+    <div class="rv" style="--d:.1s">
+      <details open><summary>"Mis clientes no se van a bajar otra app."</summary><p>No tienen que hacerlo. Suman con su DNI desde la primera compra y ven sus puntos desde el navegador del celular.</p></details>
+      <details><summary>"No tengo tiempo en la caja para esto."</summary><p>Son dos datos: DNI e importe. Si el cliente es nuevo, se suma su nombre y listo.</p></details>
+      <details><summary>"¿Y si alguien usa el DNI de otro?"</summary><p>Cada suma le avisa al dueño del DNI con monto, comercio y hora, y puede marcar "No reconozco esta compra".</p></details>
+      <details><summary>"Tengo más de un local."</summary><p>Cargás cada sucursal y los puntos del cliente valen en todas.</p></details>
+      <details><summary>"¿Cuánto me sale?"</summary><p>Estamos sumando los primeros comercios. En la demo lo hablamos según el tamaño de tu negocio.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band final" id="demo" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Tu próximo cliente fiel ya está en la fila.</h2>
+    <p class="muted rv" style="font-size:20px;margin-top:20px">Te lo mostramos funcionando en 15 minutos, con tus premios cargados.</p>
+    <div class="row rv"><a class="cta p" href="#demo">Pedí una demo</a><a class="cta g" href="https://fidelizacion-theta.vercel.app">Ya tengo cuenta</a></div>
+    <!-- PENDIENTE: canal de contacto para "Pedí una demo" -->
+    <footer><span class="logo" style="font-size:18px"><svg viewBox="0 0 120 120" style="width:26px;height:26px"><use href="#iso"/></svg>puntomás</span><span>1puntomas.com · Hecho en Argentina</span><span>Términos · Privacidad</span></footer>
+  </div>
+</section>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  let force=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!force;
+  if(reduce)document.documentElement.classList.add('rm');
+  const fmt=n=>n.toLocaleString('es-AR');
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  document.documentElement.classList.add('js');
+
+  /* reveal on scroll */
+  const rv=[...document.querySelectorAll('.rv')];
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(e=>e.classList.add('in'))}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});rv.forEach(e=>io.observe(e))}
+
+  /* header + parallax */
+  const hdr=$('hdr'),stakes=$('stakes'),pd=$('pdots');
+  const onScroll=()=>{hdr.classList.toggle('sc',scrollY>8);if(!reduce){const r=stakes.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)pd.style.setProperty('--py',(r.top*-.15).toFixed(1)+'px')}};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* hero loop */
+  const hDni=$('hDni'),hImp=$('hImp'),hBtn=$('hBtn'),hChip=$('hChip'),hMsg=$('hMsg'),hBal=$('hBal'),hProg=$('hProg'),hGoal=$('hGoal'),hToast=$('hToast');
+  const type=async(el,txt)=>{el.classList.add('on');for(let i=1;i<=txt.length;i++){el.innerHTML=txt.slice(0,i)+'<span class="car"></span>';await wait(70)}el.textContent=txt;el.classList.remove('on')};
+  const count=(el,a,b,ms)=>new Promise(res=>{const t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;el.textContent=fmt(Math.round(a+(b-a)*e));k<1?requestAnimationFrame(s):res()};requestAnimationFrame(s)});
+  const heroFinal=()=>{hDni.textContent='30.456.789';hImp.textContent='$ 12.000';hChip.classList.remove('hid');hMsg.textContent='María Gómez';hBal.textContent='1.250';hProg.style.width='83%';hGoal.textContent='Te faltan 250 para tu docena de facturas';hToast.classList.add('show')};
+  const loop=async()=>{
+    for(;;){
+      hDni.textContent='';hImp.textContent='';hChip.className='chip hid';hMsg.textContent='';hBal.textContent='1.130';hProg.style.width='75%';hGoal.textContent='Te faltan 370 para tu docena de facturas';hToast.classList.remove('show');
+      await wait(1400);await type(hDni,'30.456.789');await wait(250);await type(hImp,'$ 12.000');await wait(350);
+      hBtn.classList.add('press');await wait(160);hBtn.classList.remove('press');
+      hChip.className='chip show';hMsg.textContent='María Gómez';await wait(400);
+      hToast.classList.add('show');await count(hBal,1130,1250,900);hProg.style.width='83%';hGoal.textContent='Te faltan 250 para tu docena de facturas';
+      await wait(3600);
+    }
+  };
+  reduce?heroFinal():loop();
+
+  /* simulador */
+  const GOAL=500,PER=100,CIRC=439.8;
+  let bal=250,qrTimer=null,busy=false;
+  const sBal=$('sBal'),sChip=$('sChip'),sStamps=$('sStamps'),sGoal=$('sGoal'),sRedeem=$('sRedeem'),sLog=$('sLog'),card=$('simCard'),sImp=$('sImp'),sDni=$('sDni'),sRing=$('sRing'),flip=$('flip'),sBtn=$('sBtn'),pLines=$('pLines'),okOver=$('okOver'),qrBox=$('qrBox');
+  const parse=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
+  let prevFilled=-1;
+  const render=(anim)=>{
+    const filled=Math.min(5,Math.floor(bal/(GOAL/5)));
+    sStamps.innerHTML=Array.from({length:5},(_,i)=>{const on=i<filled,nw=anim&&on&&i>=prevFilled&&prevFilled>=0;return `<i class="${on?'on':''}${nw?' new':''}" style="animation-delay:${nw?(i-prevFilled)*.12:0}s"></i>`}).join('');
+    prevFilled=filled;
+    sRing.style.strokeDashoffset=(CIRC*(1-Math.min(1,bal/GOAL))).toFixed(1);
+    const ready=bal>=GOAL;
+    sGoal.textContent=ready?'Ya puede canjear la docena de facturas.':`Le faltan ${fmt(GOAL-bal)} puntos para el premio.`;
+    sRedeem.disabled=!ready;
+    if(ready&&!card.classList.contains('ready')&&anim)burst(card,24);
+    card.classList.toggle('ready',ready);
+  };
+  const addLog=(txt,val,rd)=>{const li=document.createElement('li');if(rd)li.className='rd';const a=document.createElement('span');a.textContent=txt;const b=document.createElement('b');b.textContent=val;li.append(a,b);sLog.prepend(li);while(sLog.children.length>3)sLog.lastChild.remove()};
+  const printLine=(txt,val,rd)=>{const e=pLines.querySelector('.empty');if(e)e.remove();const li=document.createElement('li');if(rd)li.className='rd';const a=document.createElement('span');a.textContent=txt;const b=document.createElement('b');b.textContent=val;li.append(a,b);pLines.append(li);while(pLines.children.length>5)pLines.firstChild.remove()};
+  const burst=(el,n)=>{if(reduce)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,c=['#C8F051','#FF5B2E','#FFFFFF','#1A1410'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';const sz=6+Math.random()*12,a=Math.random()*Math.PI*2,dist=90+Math.random()*Math.max(r.width,r.height)*.7;d.style.cssText=`width:${sz}px;height:${sz}px;left:${cx}px;top:${cy}px;background:${c[i%4]};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist+80}px;--r:${Math.random()*360}deg;animation:fall ${1+Math.random()*.6}s cubic-bezier(.2,.7,.3,1) forwards`;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}};
+  const flyTo=(from,to,txt)=>new Promise(res=>{if(reduce||!from.animate)return res();const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.textContent=txt;document.body.appendChild(f);const fw=f.offsetWidth,fh=f.offsetHeight;const x0=a.left+a.width/2-fw/2,y0=a.top+a.height/2-fh/2,x1=b.left+b.width/2-fw/2,y1=b.top+b.height/2-fh/2;const mx=(x0+x1)/2,my=Math.min(y0,y1)-120;
+    f.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{transform:`translate(${mx}px,${my}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.7)`,opacity:.9}],{duration:750,easing:'cubic-bezier(.45,0,.2,1)'}).onfinish=()=>{f.remove();res()};f.style.left='0';f.style.top='0'});
+  const ripple=(btn,e)=>{const r=btn.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,sp=document.createElement('span');sp.className='ripple';const x=(e&&e.clientX?e.clientX:r.left+r.width/2)-r.left-s/2,y=(e&&e.clientY?e.clientY:r.top+r.height/2)-r.top-s/2;sp.style.cssText=`width:${s}px;height:${s}px;left:${x}px;top:${y}px`;btn.appendChild(sp);setTimeout(()=>sp.remove(),700)};
+  const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+  sImp.addEventListener('blur',()=>{const v=parse(sImp.value);sImp.value=v?'$ '+fmt(v):''});
+  sDni.addEventListener('blur',()=>{const v=parse(sDni.value);sDni.value=v?fmt(v):''});
+  document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.presets button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sImp.value='$ '+fmt(+b.dataset.v);sImp.classList.remove('flash');void sImp.offsetWidth;sImp.classList.add('flash')}));
+  let lastClick=null;sBtn.addEventListener('pointerdown',e=>lastClick=e);
+  $('simForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(busy)return;const imp=parse(sImp.value);if(!imp){sImp.focus();return}
+    busy=true;ripple(sBtn,lastClick);lastClick=null;
+    const pts=Math.floor(imp/PER),from=bal;bal+=pts;
+    $('pTime').textContent=now();printLine('Compra $ '+fmt(imp),'+'+fmt(pts)+' pts');
+    await flyTo(sBtn,sBal,'+'+fmt(pts));
+    sChip.textContent='+'+fmt(pts);sChip.className='chip';void sChip.offsetWidth;sChip.className='chip show';
+    card.classList.remove('hit');void card.offsetWidth;card.classList.add('hit');
+    sBal.classList.remove('pulse');void sBal.offsetWidth;sBal.classList.add('pulse');
+    addLog('Compra $ '+fmt(imp),'+'+fmt(pts));render(true);
+    if(reduce)sBal.textContent=fmt(bal);else await count(sBal,from,bal,800);
+    busy=false;
+  });
+  const showFront=()=>{clearInterval(qrTimer);flip.classList.remove('back');qrBox.classList.remove('scanning');okOver.classList.remove('show')};
+  sRedeem.addEventListener('click',e=>{
+    ripple(sRedeem,e);drawQR();flip.classList.add('back');let left=120;const t0=Date.now();$('sTimer').classList.remove('low');
+    clearInterval(qrTimer);qrTimer=setInterval(()=>{left=Math.max(0,120-Math.floor((Date.now()-t0)/1000));$('sT').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('sTb').style.width=(left/120*100)+'%';$('sTimer').classList.toggle('low',left<=15);if(!left){showFront();render(false)}},250);
+    setTimeout(()=>$('sScan').focus({preventScroll:true}),850);
+  });
+  $('sCancel').addEventListener('click',()=>{showFront();sRedeem.focus({preventScroll:true})});
+  $('sScan').addEventListener('click',async()=>{
+    if(busy)return;busy=true;clearInterval(qrTimer);
+    qrBox.classList.add('scanning');await wait(reduce?0:700);
+    okOver.classList.add('show');burst(qrBox,46);
+    await wait(reduce?300:1500);
+    showFront();const from=bal;bal-=GOAL;
+    printLine('Canje docena facturas','−'+fmt(GOAL)+' pts',true);addLog('Canje docena de facturas','−'+fmt(GOAL),true);
+    sChip.className='chip hid';render(false);
+    await wait(reduce?0:500);
+    if(reduce)sBal.textContent=fmt(bal);else await count(sBal,from,bal,700);
+    busy=false;
+  });
+  $('sReset').addEventListener('click',()=>{showFront();bal=250;prevFilled=-1;sBal.textContent="250";sLog.innerHTML='';pLines.innerHTML='<li class="empty">Esperando la primera compra…</li>';sChip.className='chip hid';sImp.value='$ 8.500';render(false)});
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const drawQR=()=>{seed=Math.floor(Math.random()*1e6)+1;const f=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#1A1410"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#1A1410"/>`;const inF=(x,y)=>(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);let h='<rect width="29" height="29" fill="#fff"/>';for(let y=0;y<29;y++)for(let x=0;x<29;x++)if(!inF(x,y)&&rnd()>.52)h+=`<rect class="m" style="animation-delay:${((x+y)*12+rnd()*120)|0}ms" x="${x}" y="${y}" width="1" height="1" fill="#1A1410"/>`;h+=f(0,0)+f(22,0)+f(0,22);$('qrSvg').innerHTML=h};
+  render(false);
+
+  /* no reconozco */
+  $('noRec').addEventListener('click',()=>{$('noRecMsg').classList.add('show');$('noRec').disabled=true});
+}
+</script>
+
+</body>
+</html>
