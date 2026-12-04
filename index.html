@@ -470,8 +470,8 @@ html.rm .marq .t{animation:none}html.rm .stakes .dots{transform:none!important}h
 {
   const $=id=>document.getElementById(id);
   let force=false;
-  /* Con "reducir movimiento" activado se quitan solo los movimientos grandes (marquesina y parallax); el resto se mantiene. */
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches&&!force;const reduce=false;
+  /* Animaciones siempre activas, sin importar la preferencia del sistema (decisión de producto). */
+  const calm=false;const reduce=false;
   if(calm)document.documentElement.classList.add('rm');
   const fmt=n=>n.toLocaleString('es-AR');
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
